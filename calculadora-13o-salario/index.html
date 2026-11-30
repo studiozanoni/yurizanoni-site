@@ -346,8 +346,8 @@
       <form id="form-captura" novalidate>
         <label for="captura-email">Seu melhor e-mail</label>
         <input id="captura-email" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com" required style="display:block;width:100%;max-width:26rem;margin:.4rem 0 .8rem;padding:.7rem .8rem;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)">
-        <label style="display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.8rem">
-          <input id="captura-ok" type="checkbox" style="margin-top:.3rem">
+        <label style="display:flex;gap:.6rem;align-items:flex-start;margin:0 0 .8rem;font-weight:400">
+          <input id="captura-ok" type="checkbox" style="width:1.15rem;height:1.15rem;flex:none;padding:0;margin:.2rem 0 0">
           <span>Concordo em receber o guia por e-mail e que a fluxo.yz use meu e-mail para isso. Posso pedir a remo&ccedil;&atilde;o a qualquer momento.</span>
         </label>
         <button class="btn" type="submit" id="captura-btn">Quero o guia gr&aacute;tis</button>
@@ -707,5 +707,17 @@ function calcular13(salario, meses, extras, dependentes, pensao) {
     atualizarAlocacao();
   })();
   </script>
+<script>
+(function () {
+  try {
+    var k = "fyz_v:" + location.pathname;
+    if (sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, "1");
+    var b = new URLSearchParams();
+    b.append("entry.232791387", location.pathname);
+    fetch("https://docs.google.com/forms/d/e/1FAIpQLSehAvOwVyO_V8-O8KycM4_Bq_AyMwZfLkTUcmvnrAomoELgbw/formResponse", { method: "POST", mode: "no-cors", body: b });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
