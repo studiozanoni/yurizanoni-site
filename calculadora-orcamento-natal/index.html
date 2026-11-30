@@ -422,6 +422,49 @@
       </div>
     </section>
 
+        <section class="card" id="captura-guia" aria-labelledby="captura-titulo" style="margin-top:1.5rem">
+      <h2 id="captura-titulo">Receba o guia gr&aacute;tis Black Friday Sem Armadilha</h2>
+      <p>Uma p&aacute;gina para imprimir antes de comprar: como n&atilde;o estourar o or&ccedil;amento de Natal. Deixe seu e-mail e baixe na hora.</p>
+      <form id="form-captura" novalidate>
+        <label for="captura-email">Seu melhor e-mail</label>
+        <input id="captura-email" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com" required style="display:block;width:100%;max-width:26rem;margin:.4rem 0 .8rem;padding:.7rem .8rem;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)">
+        <label style="display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.8rem">
+          <input id="captura-ok" type="checkbox" style="margin-top:.3rem">
+          <span>Concordo em receber o guia por e-mail e que a fluxo.yz use meu e-mail para isso. Posso pedir a remo&ccedil;&atilde;o a qualquer momento.</span>
+        </label>
+        <button class="btn" type="submit" id="captura-btn">Quero o guia gr&aacute;tis</button>
+        <p id="captura-msg" role="status" aria-live="polite" style="margin-top:.7rem"></p>
+      </form>
+    </section>
+    <script>
+    (function () {
+      var f = document.getElementById("form-captura");
+      if (!f) return;
+      var FORM = "https://docs.google.com/forms/d/e/1FAIpQLScZCw4SaNJBnQZeBSn_jXH-y4fc8Y5uE5KhXxFJecq5L3yS2A/formResponse";
+      var DL = "https://drive.google.com/uc?export=download&id=1j6q8s7koUNPYP6vxp4F3Oi5a4Y-6E_BQ";
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = document.getElementById("captura-email").value.trim();
+        var ok = document.getElementById("captura-ok").checked;
+        var msg = document.getElementById("captura-msg");
+        var btn = document.getElementById("captura-btn");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Confira o e-mail digitado."; return; }
+        if (!ok) { msg.textContent = "Marque a caixa de concord\u00e2ncia para receber o guia."; return; }
+        btn.disabled = true; msg.textContent = "Enviando...";
+        var body = new URLSearchParams();
+        body.append("entry.1968226666", email);
+        body.append("entry.810422351", "Concordo em receber o guia por e-mail e que a fluxo.yz use meu e-mail para isso (LGPD)");
+        fetch(FORM, { method: "POST", mode: "no-cors", body: body }).then(function () {
+          msg.innerHTML = 'Pronto! <a class="btn" href="' + DL + '" target="_blank" rel="noopener">Baixar o guia (PDF)</a>';
+          btn.style.display = "none";
+        }).catch(function () {
+          btn.disabled = false;
+          msg.textContent = "N\u00e3o consegui enviar agora. Tente de novo em instantes.";
+        });
+      });
+    })();
+    </script>
+
     <section class="box" id="kit" aria-label="Planeje o fim de ano inteiro">
       <h2>Planeje o fim de ano inteiro</h2>
       <p>A conta desta página é o rascunho. O <strong>Kit Fim de Ano Sem Dívidas</strong> leva o mesmo planejamento para o papel: 13º, lista de presentes, Black Friday e contas de janeiro. PDF para imprimir, por R$&nbsp;19,90, com Pix ou cartão.</p>
