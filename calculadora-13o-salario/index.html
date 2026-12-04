@@ -373,7 +373,7 @@
         body.append("entry.1968226666", email);
         body.append("entry.810422351", "Concordo em receber o guia por e-mail e que a fluxo.yz use meu e-mail para isso (LGPD)");
         fetch(FORM, { method: "POST", mode: "no-cors", body: body }).then(function () {
-          msg.innerHTML = 'Pronto! <a class="btn" href="' + DL + '" target="_blank" rel="noopener">Baixar o guia do 13&ordm; (PDF)</a>';
+          msg.innerHTML = 'Pronto! <a class="btn" href="' + DL + '" target="_blank" rel="noopener">Baixar o guia do 13&ordm; (PDF)</a><p style="margin-top:1rem">Quer organizar o fim de ano inteiro? <a class="btn" href="https://pay.kiwify.com.br/gpDDOzI?utm_source=site&utm_medium=calculadora&utm_campaign=upsell-13o" target="_blank" rel="noopener">Kit Fim de Ano Sem D&iacute;vidas, R$ 19,90</a></p>';
           btn.style.display = "none";
         }).catch(function () {
           btn.disabled = false;
