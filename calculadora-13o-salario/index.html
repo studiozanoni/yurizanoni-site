@@ -230,6 +230,7 @@
     }
     footer p { margin: 0 0 0.45rem; }
   </style>
+  <link rel="stylesheet" href="../assets/lead-gate.css">
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -248,14 +249,32 @@
   <main id="conteudo" class="wrap">
     <p class="eyebrow">Ferramenta gratuita · 2026</p>
     <h1>Calculadora de 13º salário líquido 2026</h1>
-    <p class="lead">Estime a 1ª parcela (até 30 de novembro, sem descontos), a 2ª parcela (até 20 de dezembro, com INSS e IRRF) e o total líquido, com as tabelas oficiais de 2026 — inclusive a redução de Imposto de Renda até R$&nbsp;5.000.</p>
+    <p class="lead">Descubra em 10 segundos quanto do seu 13º cai na conta, com INSS e IR das tabelas oficiais de 2026.</p>
+    <ol class="fyz-steps" aria-label="Como funciona">
+      <li><b>1</b>Digite o salário</li>
+      <li><b>2</b>Veja as 2 parcelas e o líquido</li>
+      <li><b>3</b>Baixe o guia grátis para dividir o 13º</li>
+    </ol>
+    <div class="fyz-show">
+      <div class="fyz-mock" aria-label="Exemplo de resultado">
+        <span class="tag">Exemplo · salário de R$ 3.500 · 12 meses</span>
+        <ul>
+          <li><span>1ª parcela (até 30/11)</span><span>R$ 1.750,00</span></li>
+          <li><span>INSS</span><span>− R$ 308,60</span></li>
+          <li><span>IR (isento até R$ 5 mil)</span><span>R$ 0,00</span></li>
+          <li><span>2ª parcela (até 20/12)</span><span>R$ 1.441,40</span></li>
+          <li><span>13º líquido</span><span>R$ 3.191,40</span></li>
+        </ul>
+      </div>
+      <div class="fyz-pdf"><img src="../assets/img/previews/guia-13o.png" alt="Prévia do guia grátis Planejamento do 13º Salário: tabela com dívidas, reserva, presentes, ceia e contas de janeiro" loading="lazy" width="661" height="520"><span>PDF grátis com seu e-mail</span></div>
+    </div>
 
     <form class="card" id="form-13" novalidate>
       <div class="row">
         <div>
           <label for="salario">Salário bruto mensal</label>
           <input id="salario" name="salario" type="text" inputmode="decimal" autocomplete="off" required placeholder="Ex.: 3.500,00" aria-describedby="salario-hint">
-          <span class="hint" id="salario-hint">Valor do salário contratual, em reais, sem o 13º.</span>
+          <span class="hint" id="salario-hint">Salário da carteira, sem o 13º.</span>
         </div>
         <div>
           <label for="meses">Meses trabalhados em 2026</label>
@@ -273,26 +292,29 @@
             <option value="11">11 meses</option>
             <option value="12" selected>12 meses (ano inteiro)</option>
           </select>
-          <span class="hint">Conte só os meses com 15 dias ou mais de trabalho.</span>
+          <span class="hint">Só meses com 15+ dias trabalhados.</span>
         </div>
       </div>
+      <details class="fyz-more">
+        <summary>Tem horas extras, dependentes ou pensão? (opcional)</summary>
       <div class="row">
         <div>
           <label for="dependentes">Nº de dependentes</label>
           <input id="dependentes" name="dependentes" type="number" min="0" max="20" step="1" value="0" inputmode="numeric">
-          <span class="hint">Usado no IRRF (R$&nbsp;189,59 por dependente), quando essa dedução for melhor que o desconto simplificado.</span>
+          
         </div>
         <div>
           <label for="extras">Média de horas extras e adicionais <span class="optional">(opcional)</span></label>
           <input id="extras" name="extras" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 200,00" aria-describedby="extras-hint">
-          <span class="hint" id="extras-hint">Média mensal de horas extras habituais, comissões ou adicionais. Deixe em branco se não houver.</span>
+          <span class="hint" id="extras-hint">Média mensal de horas extras, comissões ou adicionais.</span>
         </div>
       </div>
       <div>
         <label for="pensao">Pensão alimentícia no 13º <span class="optional">(opcional)</span></label>
         <input id="pensao" name="pensao" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 500,00" aria-describedby="pensao-hint">
-        <span class="hint" id="pensao-hint">Valor da pensão incidente sobre o 13º, se houver. Entra como dedução do IR e como desconto no valor a receber.</span>
+        <span class="hint" id="pensao-hint">Se houver, entra no IR e no valor a receber.</span>
       </div>
+      </details>
       <p class="erro" id="erro" hidden></p>
       <div class="form-actions">
         <button class="btn" type="submit">Calcular o 13º líquido</button>
@@ -340,62 +362,29 @@
       </div>
     </section>
 
-        <section class="card" id="captura-guia" aria-labelledby="captura-titulo" style="margin-top:1.5rem">
-      <h2 id="captura-titulo">Receba o guia gr&aacute;tis de planejamento do 13&ordm;</h2>
-      <p>Uma p&aacute;gina para imprimir e preencher: quanto do 13&ordm; vai para d&iacute;vidas, Natal e janeiro. Deixe seu e-mail e baixe na hora.</p>
-      <form id="form-captura" novalidate>
-        <label for="captura-email">Seu melhor e-mail</label>
-        <input id="captura-email" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com" required style="display:block;width:100%;max-width:26rem;margin:.4rem 0 .8rem;padding:.7rem .8rem;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)">
-        <label style="display:flex;gap:.6rem;align-items:flex-start;margin:0 0 .8rem;font-weight:400">
-          <input id="captura-ok" type="checkbox" style="width:1.15rem;height:1.15rem;flex:none;padding:0;margin:.2rem 0 0">
-          <span>Concordo em receber o guia por e-mail e que a fluxo.yz use meu e-mail para isso. Posso pedir a remo&ccedil;&atilde;o a qualquer momento.</span>
-        </label>
-        <button class="btn" type="submit" id="captura-btn">Quero o guia gr&aacute;tis</button>
-        <p id="captura-msg" role="status" aria-live="polite" style="margin-top:.7rem"></p>
-      </form>
-    </section>
-    <script>
-    (function () {
-      var f = document.getElementById("form-captura");
-      if (!f) return;
-      var FORM = "https://docs.google.com/forms/d/e/1FAIpQLScZCw4SaNJBnQZeBSn_jXH-y4fc8Y5uE5KhXxFJecq5L3yS2A/formResponse";
-      var DL = "https://drive.google.com/uc?export=download&id=1ta5Y0rEcA_2fTBYO8usmteX2OuBapapo";
-      f.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var email = document.getElementById("captura-email").value.trim();
-        var ok = document.getElementById("captura-ok").checked;
-        var msg = document.getElementById("captura-msg");
-        var btn = document.getElementById("captura-btn");
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Confira o e-mail digitado."; return; }
-        if (!ok) { msg.textContent = "Marque a caixa de concord\u00e2ncia para receber o guia."; return; }
-        btn.disabled = true; msg.textContent = "Enviando...";
-        var body = new URLSearchParams();
-        body.append("entry.1968226666", email);
-        body.append("entry.810422351", "Concordo em receber o guia por e-mail e que a fluxo.yz use meu e-mail para isso (LGPD)");
-        fetch(FORM, { method: "POST", mode: "no-cors", body: body }).then(function () {
-          msg.innerHTML = 'Pronto! <a class="btn" href="' + DL + '" target="_blank" rel="noopener">Baixar o guia do 13&ordm; (PDF)</a><p style="margin-top:1rem">Quer organizar o fim de ano inteiro? <a class="btn" href="https://pay.kiwify.com.br/gpDDOzI?utm_source=site&utm_medium=calculadora&utm_campaign=upsell-13o" target="_blank" rel="noopener">Kit Fim de Ano Sem D&iacute;vidas, R$ 19,90</a></p>';
-          btn.style.display = "none";
-        }).catch(function () {
-          btn.disabled = false;
-          msg.textContent = "N\u00e3o consegui enviar agora. Tente de novo em instantes.";
-        });
-      });
-    })();
-    </script>
 
-    <section class="box" id="agora" aria-label="E agora, como usar seu 13º?">
-      <h2>E agora, como usar seu 13º?</h2>
-      <p>Antes de o dinheiro cair, dê um destino a cada parte: dívidas, reserva, Natal e as contas de janeiro. Digite quanto quer separar para cada item — o que sobrar aparece na hora.</p>
+
+    <section class="box" id="agora" aria-label="Divida seu 13º">
+      <h2>Divida seu 13º</h2>
+      <p>Digite quanto vai para cada destino. O saldo aparece na hora.</p>
       <div class="row" id="alloc-items"></div>
       <div id="allocres" style="margin-top:0.9rem"></div>
-      <p style="margin-top:1rem">Quer fazer isso no papel, com orçamento de Natal, lista de presentes, Black Friday e contas de janeiro? O <strong>Kit Fim de Ano Sem Dívidas</strong> é um PDF para imprimir, R$&nbsp;19,90, com Pix ou cartão.</p>
-      <p>Com o líquido estimado, dá para ver se presentes, ceia e as contas de janeiro cabem no mesmo bolo. Abra a <a href="../calculadora-orcamento-natal/">calculadora de orçamento de Natal</a>.</p>
-      <div class="cta-actions">
-        <a class="btn" href="https://pay.kiwify.com.br/gpDDOzI?utm_source=calculadora&amp;utm_medium=site&amp;utm_campaign=13o-2026&amp;utm_content=resultado">Ver o Kit Fim de Ano · R$ 19,90</a>
-        <a class="btn btn-ghost" href="../">Voltar ao início do fluxo.yz</a>
+    </section>
+
+    <section class="box fyz-kit" id="kit" aria-label="Kit Fim de Ano Sem Dívidas">
+      <img src="../assets/img/kit-fim-de-ano.png" alt="Kit Fim de Ano Sem Dívidas" loading="lazy">
+      <div>
+        <h2 style="margin:0">Quer tudo no papel?</h2>
+        <p><strong>Kit Fim de Ano Sem Dívidas</strong>: 13º, presentes, Black Friday e janeiro. PDF para imprimir.</p>
+        <div class="cta-actions">
+          <a class="btn" href="https://pay.kiwify.com.br/gpDDOzI?utm_source=calculadora&amp;utm_medium=site&amp;utm_campaign=13o-2026&amp;utm_content=resultado">Ver o Kit · R$ 19,90</a>
+          <a class="btn btn-ghost" href="../calculadora-orcamento-natal/">Orçamento de Natal grátis</a>
+        </div>
       </div>
     </section>
 
+    <details class="fyz-more" id="entenda">
+      <summary>Entenda o cálculo (tabelas oficiais de 2026)</summary>
     <section class="prose" id="como-funciona">
       <h2>Como calcular o 13º salário líquido em 2026</h2>
       <p>O 13º salário é um direito de quem trabalha com carteira assinada, inclusive empregados domésticos e trabalhadores avulsos. Pela Lei nº 4.090/1962, o valor integral corresponde a um salário mensal. Se você não trabalhou o ano inteiro, o pagamento é proporcional: divide-se o salário por 12 e multiplica-se pelos meses em que houve pelo menos 15 dias de trabalho.</p>
@@ -428,6 +417,7 @@
       <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/dezembro/receita-federal-orienta-fontes-pagadoras-e-contribuintes-a-calcular-a-reducao-do-imposto-de-renda-a-partir-de-1o-de-janeiro-de-2026" rel="noopener noreferrer" target="_blank">orientação da Receita Federal</a>.
       O INSS do 13º é calculado em separado do salário do mês, conforme a nota 3 da tabela do INSS.
     </p>
+    </details>
 
     <h2>Perguntas frequentes</h2>
     <details class="faq"><summary>Quando cai a 1ª parcela do 13º salário?</summary><p>A primeira parcela pode ser paga a partir de fevereiro e precisa ser depositada até 30 de novembro. A segunda parcela deve ser paga até 20 de dezembro.</p></details>
@@ -718,6 +708,17 @@ function calcular13(salario, meses, extras, dependentes, pensao) {
     fetch("https://docs.google.com/forms/d/e/1FAIpQLSehAvOwVyO_V8-O8KycM4_Bq_AyMwZfLkTUcmvnrAomoELgbw/formResponse", { method: "POST", mode: "no-cors", body: b });
   } catch (e) {}
 })();
+</script>
+<script src="../assets/lead-gate.js"></script>
+<script>
+  FYZGate.lockResults({
+    card: ".result-card", result: "#resultado", also: ["#agora"],
+    assets: ["guia-13o"], source: "calc-13o",
+    title: "Seu 13º líquido está pronto",
+    text: "Deixe seu e-mail para ver o resultado e baixar o guia grátis para dividir o 13º.",
+    button: "Ver meu resultado",
+    labels: { "guia-13o": "Baixar o guia do 13º (PDF)" }
+  });
 </script>
 </body>
 </html>

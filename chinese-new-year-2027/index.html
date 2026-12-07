@@ -10,7 +10,9 @@
 <meta property="og:description" content="Year of the Goat 2027 starts Sat 6 Feb. Grab the free one-page dates and get-ready checklist.">
 <meta name="theme-color" content="#B3261E">
 <style>
-:root{--red:#B3261E;--deep:#8E1A14;--gold:#C9A24B;--cream:#FFF9EC;--soft:#F3D9C8;--ink:#2A1410}
+:root{--red:#B3261E;--deep:#8E1A14;--gold:#C9A24B;--cream:#FFF9EC;--soft:#F3D9C8;--ink:#2A1410;--btn:#B3261E;--gold-soft:#F3D9C8;--line:#d8c7a4}
+.preview{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--gold);max-height:22rem;margin:1rem 0}
+.preview img{display:block;width:100%;height:auto}.preview::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,var(--cream))}
 *{box-sizing:border-box}body{margin:0;font:18px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream)}
 header{background:linear-gradient(var(--red),var(--deep));color:var(--cream);text-align:center;padding:2.6rem 1.2rem 2.2rem;border-bottom:6px solid var(--gold)}
 header .zh{font:700 3rem/1 serif;color:var(--gold);letter-spacing:.1em}
@@ -27,6 +29,7 @@ label{font-weight:600}input[type=email]{display:block;width:100%;margin:.4rem 0 
 .upsell{background:linear-gradient(var(--red),var(--deep));color:var(--cream);border:0}.upsell h2{color:var(--gold);margin-top:0}
 .upsell li{margin:.3rem 0}small{color:#6b5a50}footer{text-align:center;font-size:.85rem;color:#6b5a50;padding:1rem}
 </style>
+<link rel="stylesheet" href="../assets/lead-gate.css">
 </head>
 <body>
 <header>
@@ -44,19 +47,9 @@ label{font-weight:600}input[type=email]{display:block;width:100%;margin:.4rem 0 
 
   <section class="card" id="signup">
     <h2 style="margin-top:0">Get your free printable 🧧</h2>
-    <p>Enter your email and the download opens straight away (US Letter and A4).</p>
-    <form id="f" novalidate>
-      <label for="email">Your email</label>
-      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-      <label class="ok"><input id="consent" type="checkbox"><span>I agree to get this free printable by email and to occasional FluxoYZ updates. I can ask to be removed at any time.</span></label>
-      <button class="btn" id="go" type="submit">Send me the free printable</button>
-      <p id="msg" role="status" aria-live="polite"></p>
-    </form>
-    <div id="thanks">
-      <h2 style="margin-top:0">It's yours! 🎉</h2>
-      <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1m7ZbBPIL0hkAcV4xwubyNUq5Vx3DwimR" target="_blank" rel="noopener">Download (US Letter)</a>
-      <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1AlhxrKFKo4yoBOEZG7SHGsCAFri_gLv9" target="_blank" rel="noopener">Download (A4)</a>
-    </div>
+    <div class="preview"><img src="../assets/img/previews/cny-2027.png" alt="Preview of the free Chinese New Year 2027 printable: key dates and get-ready checklist" width="661" height="600"></div>
+    <p>Enter your email to download it (US Letter and A4).</p>
+    <div id="gate"></div>
   </section>
 
   <section class="card upsell" id="more">
@@ -72,23 +65,17 @@ label{font-weight:600}input[type=email]{display:block;width:100%;margin:.4rem 0 
   </section>
 </main>
 <footer>FluxoYZ · printables designed in Hong Kong · <a href="https://www.youtube.com/@fluxoyz">YouTube</a> · <a href="https://x.com/FluxoYZ">X</a></footer>
+<script src="../assets/lead-gate.js"></script>
 <script>
 (function(){
-  var f=document.getElementById("f"),more=document.getElementById("more");
+  var more=document.getElementById("more");
   more.style.display="none";
-  f.addEventListener("submit",function(e){
-    e.preventDefault();
-    var email=document.getElementById("email").value.trim(),ok=document.getElementById("consent").checked,msg=document.getElementById("msg"),go=document.getElementById("go");
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg.textContent="Please check your email address.";return;}
-    if(!ok){msg.textContent="Please tick the box so we can send it to you.";return;}
-    go.disabled=true;msg.textContent="Sending...";
-    var b=new URLSearchParams();
-    b.append("entry.1968226666",email);
-    b.append("entry.810422351","Concordo em receber o guia por e-mail e que a fluxo.yz use meu e-mail para isso (LGPD)");
-    fetch("https://docs.google.com/forms/d/e/1FAIpQLScZCw4SaNJBnQZeBSn_jXH-y4fc8Y5uE5KhXxFJecq5L3yS2A/formResponse",{method:"POST",mode:"no-cors",body:b}).then(function(){
-      f.style.display="none";document.getElementById("thanks").style.display="block";more.style.display="block";
-      try{var v=new URLSearchParams();v.append("entry.232791387",location.pathname+"#signup");fetch("https://docs.google.com/forms/d/e/1FAIpQLSehAvOwVyO_V8-O8KycM4_Bq_AyMwZfLkTUcmvnrAomoELgbw/formResponse",{method:"POST",mode:"no-cors",body:v});}catch(x){}
-    }).catch(function(){go.disabled=false;msg.textContent="That didn't go through. Please try again in a moment.";});
+  FYZGate.lockDownload({
+    host:"#gate", lang:"en", source:"cny-2027",
+    assets:["cny-2027-letter","cny-2027-a4"],
+    button:"Send me the printable",
+    labels:{"cny-2027-letter":"Download (US Letter)","cny-2027-a4":"Download (A4)"},
+    onUnlock:function(){ more.style.display="block"; }
   });
   try{var k="fyz_v:"+location.pathname;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");var v=new URLSearchParams();v.append("entry.232791387",location.pathname);fetch("https://docs.google.com/forms/d/e/1FAIpQLSehAvOwVyO_V8-O8KycM4_Bq_AyMwZfLkTUcmvnrAomoELgbw/formResponse",{method:"POST",mode:"no-cors",body:v});}}catch(e){}
 })();

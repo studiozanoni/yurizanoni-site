@@ -275,6 +275,7 @@
     }
     footer p { margin: 0 0 0.45rem; }
   </style>
+  <link rel="stylesheet" href="../assets/lead-gate.css">
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -293,18 +294,36 @@
   <main id="conteudo" class="wrap">
     <p class="eyebrow">Ferramenta gratuita · Natal 2026</p>
     <h1>Calculadora de orçamento de Natal 2026</h1>
-    <p class="lead">Some o 13º ou a renda extra, os presentes, a ceia, a decoração, as viagens e as contas de janeiro. A conta mostra o total previsto, o que sobra ou falta, quanto do 13º fica comprometido e um teto por presente.</p>
+    <p class="lead">Veja se presentes, ceia e as contas de janeiro cabem no seu 13º — antes de gastar.</p>
+    <ol class="fyz-steps" aria-label="Como funciona">
+      <li><b>1</b>Quanto você tem</li>
+      <li><b>2</b>Presentes, ceia e janeiro</li>
+      <li><b>3</b>Veja o que sobra + guia grátis</li>
+    </ol>
+    <div class="fyz-show">
+      <div class="fyz-mock" aria-label="Exemplo de resultado">
+        <span class="tag">Exemplo · R$ 3.000 disponíveis</span>
+        <ul>
+          <li><span>Contas de janeiro</span><span>R$ 800,00</span></li>
+          <li><span>Presentes</span><span>R$ 600,00</span></li>
+          <li><span>Ceia + decoração</span><span>R$ 550,00</span></li>
+          <li><span>Reserva</span><span>R$ 500,00</span></li>
+          <li><span>Sobra (82% comprometido)</span><span>R$ 550,00</span></li>
+        </ul>
+      </div>
+      <div class="fyz-pdf"><img src="../assets/img/previews/guia-black-friday.png" alt="Prévia do guia grátis Black Friday Sem Armadilha" loading="lazy" width="661" height="520"><span>PDF grátis com seu e-mail</span></div>
+    </div>
 
     <form class="card" id="form-natal" novalidate>
       <div>
         <label for="disponivel">Valor disponível <span class="optional">(13º ou renda extra)</span></label>
         <input id="disponivel" name="disponivel" type="text" inputmode="decimal" autocomplete="off" required placeholder="Ex.: 3.500,00" aria-describedby="disponivel-hint">
-        <span class="hint" id="disponivel-hint">Use o líquido que você pode destinar a este fim de ano. O salário que já paga as contas do mês fica de fora. Se ainda não sabe o 13º, calcule na <a href="../calculadora-13o-salario/">calculadora de 13º salário</a>.</span>
+        <span class="hint" id="disponivel-hint">O 13º líquido ou a renda extra deste fim de ano. Não sabe? <a href="../calculadora-13o-salario/">Calcule o 13º</a>.</span>
       </div>
 
       <fieldset>
         <legend>Contas de janeiro</legend>
-        <span class="hint">IPTU, IPVA, material escolar, matrícula e a fatura do cartão. Deixe em branco o que não se aplica.</span>
+        <span class="hint">Deixe em branco o que não se aplica.</span>
         <div class="row">
           <div>
             <label for="iptu">IPTU</label>
@@ -325,14 +344,14 @@
           <div>
             <label for="fatura">Fatura do cartão</label>
             <input id="fatura" name="fatura" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="fatura-hint">
-            <span class="hint" id="fatura-hint">Inclua o que já foi parcelado e o que ainda pretende lançar em dezembro.</span>
+            <span class="hint" id="fatura-hint">Parcelas + o que ainda vai lançar.</span>
           </div>
         </div>
       </fieldset>
 
       <fieldset>
         <legend>Presentes</legend>
-        <span class="hint" id="presentes-hint">Uma linha por pessoa. Dá para acrescentar e remover. Linha em branco não entra na conta.</span>
+        <span class="hint" id="presentes-hint">Uma linha por pessoa.</span>
         <div id="lista-presentes" class="gift-list"></div>
         <button type="button" class="btn btn-ghost btn-add" id="add-presente">Adicionar presente</button>
       </fieldset>
@@ -358,7 +377,7 @@
       <div>
         <label for="reserva">Reserva desejada</label>
         <input id="reserva" name="reserva" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="reserva-hint">
-        <span class="hint" id="reserva-hint">Quanto você quer guardar e não gastar. Entra no que fica comprometido e fica de fora do total gasto.</span>
+        <span class="hint" id="reserva-hint">Quanto você quer guardar.</span>
       </div>
 
       <p class="erro" id="erro" hidden></p>
@@ -422,58 +441,22 @@
       </div>
     </section>
 
-        <section class="card" id="captura-guia" aria-labelledby="captura-titulo" style="margin-top:1.5rem">
-      <h2 id="captura-titulo">Receba o guia gr&aacute;tis Black Friday Sem Armadilha</h2>
-      <p>Uma p&aacute;gina para imprimir antes de comprar: como n&atilde;o estourar o or&ccedil;amento de Natal. Deixe seu e-mail e baixe na hora.</p>
-      <form id="form-captura" novalidate>
-        <label for="captura-email">Seu melhor e-mail</label>
-        <input id="captura-email" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com" required style="display:block;width:100%;max-width:26rem;margin:.4rem 0 .8rem;padding:.7rem .8rem;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)">
-        <label style="display:flex;gap:.6rem;align-items:flex-start;margin:0 0 .8rem;font-weight:400">
-          <input id="captura-ok" type="checkbox" style="width:1.15rem;height:1.15rem;flex:none;padding:0;margin:.2rem 0 0">
-          <span>Concordo em receber o guia por e-mail e que a fluxo.yz use meu e-mail para isso. Posso pedir a remo&ccedil;&atilde;o a qualquer momento.</span>
-        </label>
-        <button class="btn" type="submit" id="captura-btn">Quero o guia gr&aacute;tis</button>
-        <p id="captura-msg" role="status" aria-live="polite" style="margin-top:.7rem"></p>
-      </form>
-    </section>
-    <script>
-    (function () {
-      var f = document.getElementById("form-captura");
-      if (!f) return;
-      var FORM = "https://docs.google.com/forms/d/e/1FAIpQLScZCw4SaNJBnQZeBSn_jXH-y4fc8Y5uE5KhXxFJecq5L3yS2A/formResponse";
-      var DL = "https://drive.google.com/uc?export=download&id=1j6q8s7koUNPYP6vxp4F3Oi5a4Y-6E_BQ";
-      f.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var email = document.getElementById("captura-email").value.trim();
-        var ok = document.getElementById("captura-ok").checked;
-        var msg = document.getElementById("captura-msg");
-        var btn = document.getElementById("captura-btn");
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Confira o e-mail digitado."; return; }
-        if (!ok) { msg.textContent = "Marque a caixa de concord\u00e2ncia para receber o guia."; return; }
-        btn.disabled = true; msg.textContent = "Enviando...";
-        var body = new URLSearchParams();
-        body.append("entry.1968226666", email);
-        body.append("entry.810422351", "Concordo em receber o guia por e-mail e que a fluxo.yz use meu e-mail para isso (LGPD)");
-        fetch(FORM, { method: "POST", mode: "no-cors", body: body }).then(function () {
-          msg.innerHTML = 'Pronto! <a class="btn" href="' + DL + '" target="_blank" rel="noopener">Baixar o guia (PDF)</a><p style="margin-top:1rem">Vai ter amigo secreto? <a class="btn" href="https://pay.kiwify.com.br/bKKjyau?utm_source=site&utm_medium=calculadora&utm_campaign=upsell-natal" target="_blank" rel="noopener">Kit Amigo Secreto, R$ 12,90</a> <a class="btn" href="https://pay.kiwify.com.br/gpDDOzI?utm_source=site&utm_medium=calculadora&utm_campaign=upsell-natal" target="_blank" rel="noopener">Kit Fim de Ano Sem D&iacute;vidas, R$ 19,90</a></p>';
-          btn.style.display = "none";
-        }).catch(function () {
-          btn.disabled = false;
-          msg.textContent = "N\u00e3o consegui enviar agora. Tente de novo em instantes.";
-        });
-      });
-    })();
-    </script>
 
-    <section class="box" id="kit" aria-label="Planeje o fim de ano inteiro">
-      <h2>Planeje o fim de ano inteiro</h2>
-      <p>A conta desta página é o rascunho. O <strong>Kit Fim de Ano Sem Dívidas</strong> leva o mesmo planejamento para o papel: 13º, lista de presentes, Black Friday e contas de janeiro. PDF para imprimir, por R$&nbsp;19,90, com Pix ou cartão.</p>
-      <div class="cta-actions">
-        <a class="btn" href="https://pay.kiwify.com.br/gpDDOzI?utm_source=calculadora&amp;utm_medium=site&amp;utm_campaign=natal-2026&amp;utm_content=resultado">Planeje o fim de ano inteiro · R$ 19,90</a>
-        <a class="btn btn-ghost" href="../calculadora-13o-salario/">Calculadora do 13º salário</a>
+
+    <section class="box fyz-kit" id="kit" aria-label="Kit Fim de Ano Sem Dívidas">
+      <img src="../assets/img/kit-fim-de-ano.png" alt="Kit Fim de Ano Sem Dívidas" loading="lazy">
+      <div>
+        <h2 style="margin:0">Quer tudo no papel?</h2>
+        <p><strong>Kit Fim de Ano Sem Dívidas</strong>: 13º, presentes, Black Friday e janeiro. PDF para imprimir.</p>
+        <div class="cta-actions">
+          <a class="btn" href="https://pay.kiwify.com.br/gpDDOzI?utm_source=calculadora&amp;utm_medium=site&amp;utm_campaign=natal-2026&amp;utm_content=resultado">Ver o Kit · R$ 19,90</a>
+          <a class="btn btn-ghost" href="../calculadora-13o-salario/">Calculadora do 13º grátis</a>
+        </div>
       </div>
     </section>
 
+    <details class="fyz-more" id="entenda">
+      <summary>Como a conta funciona</summary>
     <section class="prose" id="como-funciona">
       <h2>Como organizar o orçamento de Natal sem deixar janeiro no vermelho</h2>
       <p>O fim de ano junta dois movimentos que quase sempre se chocam. Em dezembro entra uma renda extra — o 13º, um bônus ou uma venda a mais — e saem presentes, ceia, decoração e, em muitas casas, uma viagem ou a confraternização. Em janeiro vencem IPTU, IPVA, material escolar, matrícula e a fatura do cartão. Quem olha só o saldo de dezembro descobre o buraco quando o boleto chega.</p>
@@ -487,6 +470,7 @@
     </section>
 
     <p class="source-note">Os valores são os que você informa. A página não busca tabela de IPTU, IPVA, escola nem operadora de cartão. O 13º líquido, quando for o caso, pode ser estimado na <a href="../calculadora-13o-salario/">calculadora de 13º salário</a>, com as tabelas oficiais de INSS e IRRF de 2026.</p>
+    </details>
 
     <h2>Perguntas frequentes</h2>
     <details class="faq"><summary>O que entra no valor disponível do orçamento de Natal?</summary><p>Entra o dinheiro extra que você decidiu usar neste fim de ano: o 13º líquido, um bônus ou outra renda. O salário que já cobre aluguel, mercado e as contas do mês fica de fora. Se o 13º ainda não está calculado, a calculadora de 13º salário estima o líquido com INSS e Imposto de Renda de 2026.</p></details>
@@ -917,6 +901,17 @@
     fetch("https://docs.google.com/forms/d/e/1FAIpQLSehAvOwVyO_V8-O8KycM4_Bq_AyMwZfLkTUcmvnrAomoELgbw/formResponse", { method: "POST", mode: "no-cors", body: b });
   } catch (e) {}
 })();
+</script>
+<script src="../assets/lead-gate.js"></script>
+<script>
+  FYZGate.lockResults({
+    card: "#painel-resultado", result: "#resultado",
+    assets: ["guia-black-friday"], source: "calc-natal",
+    title: "Seu orçamento de Natal está pronto",
+    text: "Deixe seu e-mail para ver quanto sobra e baixar o guia grátis Black Friday Sem Armadilha.",
+    button: "Ver meu orçamento",
+    labels: { "guia-black-friday": "Baixar o guia Black Friday (PDF)" }
+  });
 </script>
 </body>
 </html>
